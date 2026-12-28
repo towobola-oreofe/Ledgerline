@@ -1,0 +1,387 @@
+{
+  "entities": {
+    "BusinessProfile": {
+      "title": "BusinessProfile",
+      "description": "Private sender business details and default invoice preferences owned by a single user.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "businessName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "contactName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "email": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "phone": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "address": {
+          "type": "string",
+          "maxLength": 400
+        },
+        "taxId": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "defaultCurrency": {
+          "type": "string",
+          "enum": ["USD", "EUR", "GBP", "CAD", "AUD", "NGN", "JPY"]
+        },
+        "defaultTaxLabel": {
+          "type": "string",
+          "maxLength": 32
+        },
+        "defaultTaxRate": {
+          "type": "number"
+        },
+        "defaultPaymentTerms": {
+          "type": "string",
+          "enum": ["Due on Receipt", "Net 7", "Net 15", "Net 30", "Net 60"]
+        },
+        "defaultNotes": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "defaultPaymentDetails": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "invoicePrefix": {
+          "type": "string",
+          "maxLength": 16,
+          "pattern": "^[a-zA-Z0-9\\-_]{0,16}$"
+        },
+        "logoDataUrl": {
+          "type": "string",
+          "maxLength": 80000,
+          "pattern": "^(|data:image/(png|jpeg);base64,[A-Za-z0-9+/=]+)$"
+        },
+        "avatarDataUrl": {
+          "type": "string",
+          "maxLength": 40000,
+          "pattern": "^(|data:image/(png|jpeg);base64,[A-Za-z0-9+/=]+)$"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "businessName",
+        "contactName",
+        "email",
+        "phone",
+        "address",
+        "taxId",
+        "defaultCurrency",
+        "defaultTaxLabel",
+        "defaultTaxRate",
+        "defaultPaymentTerms",
+        "defaultNotes",
+        "defaultPaymentDetails",
+        "invoicePrefix",
+        "logoDataUrl",
+        "avatarDataUrl",
+        "updatedAt"
+      ]
+    },
+    "Client": {
+      "title": "Client",
+      "description": "Saved client contact details belonging to a freelancer.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "company": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "email": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "phone": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "address": {
+          "type": "string",
+          "maxLength": 400
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 600
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "name",
+        "company",
+        "email",
+        "phone",
+        "address",
+        "notes",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Invoice": {
+      "title": "Invoice",
+      "description": "Invoice header record with client snapshot, tax/discount configuration, computed totals, and Draft/Sent/Paid status.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "invoiceNumber": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "status": {
+          "type": "string",
+          "enum": ["draft", "sent", "paid"]
+        },
+        "currency": {
+          "type": "string",
+          "enum": ["USD", "EUR", "GBP", "CAD", "AUD", "NGN", "JPY"]
+        },
+        "paperSize": {
+          "type": "string",
+          "enum": ["letter", "a4"]
+        },
+        "accentTheme": {
+          "type": "string",
+          "enum": ["ink", "cobalt", "forest", "slate"]
+        },
+        "issueDate": {
+          "type": "string",
+          "maxLength": 10,
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "dueDate": {
+          "type": "string",
+          "maxLength": 10,
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "paymentTerms": {
+          "type": "string",
+          "enum": ["Due on Receipt", "Net 7", "Net 15", "Net 30", "Net 60"]
+        },
+        "fromName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "fromEmail": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "fromAddress": {
+          "type": "string",
+          "maxLength": 400
+        },
+        "fromTaxId": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "clientName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "clientCompany": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "clientEmail": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "clientAddress": {
+          "type": "string",
+          "maxLength": 400
+        },
+        "discountType": {
+          "type": "string",
+          "enum": ["percent", "fixed"]
+        },
+        "discountValue": {
+          "type": "number"
+        },
+        "discountAmount": {
+          "type": "number"
+        },
+        "taxLabel": {
+          "type": "string",
+          "maxLength": 32
+        },
+        "taxRate": {
+          "type": "number"
+        },
+        "taxAmount": {
+          "type": "number"
+        },
+        "subtotal": {
+          "type": "number"
+        },
+        "total": {
+          "type": "number"
+        },
+        "itemCount": {
+          "type": "number"
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "paymentDetails": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "paidAt": {
+          "type": "string",
+          "maxLength": 10,
+          "pattern": "^(|\\d{4}-\\d{2}-\\d{2})$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "invoiceNumber",
+        "status",
+        "currency",
+        "paperSize",
+        "accentTheme",
+        "issueDate",
+        "dueDate",
+        "paymentTerms",
+        "fromName",
+        "fromEmail",
+        "fromAddress",
+        "fromTaxId",
+        "clientName",
+        "clientCompany",
+        "clientEmail",
+        "clientAddress",
+        "discountType",
+        "discountValue",
+        "discountAmount",
+        "taxLabel",
+        "taxRate",
+        "taxAmount",
+        "subtotal",
+        "total",
+        "itemCount",
+        "notes",
+        "paymentDetails",
+        "paidAt",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "InvoiceItem": {
+      "title": "InvoiceItem",
+      "description": "Individual line item stored in the subcollection of an invoice document.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "invoiceId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "position": {
+          "type": "number"
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "quantity": {
+          "type": "number"
+        },
+        "rate": {
+          "type": "number"
+        },
+        "amount": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "ownerId",
+        "invoiceId",
+        "position",
+        "description",
+        "quantity",
+        "rate",
+        "amount"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/profile/business": {
+      "schema": {
+        "$ref": "#/entities/BusinessProfile"
+      },
+      "description": "Private business profile and default invoice preferences for a user."
+    },
+    "/users/{userId}/clients/{clientId}": {
+      "schema": {
+        "$ref": "#/entities/Client"
+      },
+      "description": "Saved clients directory owned by a user."
+    },
+    "/users/{userId}/invoices/{invoiceId}": {
+      "schema": {
+        "$ref": "#/entities/Invoice"
+      },
+      "description": "Invoice metadata, client snapshot, totals, and status owned by a user."
+    },
+    "/users/{userId}/invoices/{invoiceId}/items/{itemId}": {
+      "schema": {
+        "$ref": "#/entities/InvoiceItem"
+      },
+      "description": "Line items subcollection belonging to a specific invoice."
+    }
+  }
+}
