@@ -174,50 +174,46 @@ export function InvoiceEditor({
     'w-full px-3 py-2 text-sm text-[#0F172A] dark:text-[#F1F5F9] bg-white dark:bg-[#0F172A] border border-[#E2E6EC] dark:border-[#334155] rounded-lg placeholder:text-[#94A3B8] dark:placeholder:text-[#64748B] transition-colors disabled:bg-[#F6F7F9] dark:disabled:bg-[#1E293B] disabled:text-[#64748B] dark:disabled:text-[#94A3B8] disabled:cursor-not-allowed';
 
   return (
-    <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+    <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-8">
       {/* Editor Form */}
       <section
         aria-label="Invoice details editor"
-        className="no-print bg-white dark:bg-[#111827] border border-[#E2E6EC] dark:border-[#1F2937] rounded-xl overflow-hidden"
+        className="no-print bg-white dark:bg-[#111827] border border-[#E2E6EC] dark:border-[#1F2937] rounded-xl"
       >
         {/* Editor Action Toolbar */}
-        <div className="md:sticky md:top-16 z-20 bg-white/95 dark:bg-[#111827]/95 backdrop-blur-sm border-b border-[#E2E6EC] dark:border-[#1F2937] px-4 sm:px-8 py-3 sm:py-3.5 flex flex-col sm:flex-row sm:flex-wrap sm:items-center sm:justify-between gap-3">
-          <div className="flex items-center justify-between sm:justify-start gap-3">
-            {/* Status Segmented Control */}
-            <div
-              role="group"
-              aria-label="Invoice status"
-              className="inline-flex items-center p-0.5 bg-[#F1F5F9] dark:bg-[#1E293B] rounded-lg"
-            >
-              {STATUS_OPTIONS.map((opt) => {
-                const active = draft.status === opt.value;
-                return (
-                  <button
-                    key={opt.value}
-                    type="button"
-                    disabled={isLockedPaid}
-                    onClick={() => handleStatusChange(opt.value)}
-                    className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer disabled:cursor-not-allowed ${
-                      active
-                        ? 'bg-white dark:bg-[#0F172A] text-[#0F172A] dark:text-[#F8FAFC] shadow-xs'
-                        : 'text-[#64748B] dark:text-[#94A3B8] hover:text-[#0F172A] dark:hover:text-[#F8FAFC]'
-                    }`}
-                  >
-                    {opt.label}
-                  </button>
-                );
-              })}
-            </div>
-
-            {hasUnsavedChanges && !isLockedPaid && (
-              <span className="text-xs text-[#64748B] dark:text-[#94A3B8] whitespace-nowrap">
-                Unsaved
-                <span className="hidden sm:inline"> changes</span>
-              </span>
-            )}
+        <div
+          role="toolbar"
+          aria-label="Invoice actions"
+          className="md:sticky md:top-16 z-20 bg-white/95 dark:bg-[#111827]/95 backdrop-blur-sm border-b border-[#E2E6EC] dark:border-[#1F2937] rounded-t-xl px-4 sm:px-8 py-3 sm:py-3.5 flex flex-col md:flex-row md:items-center md:justify-between gap-2.5 md:gap-4"
+        >
+          {/* Status Segmented Control */}
+          <div
+            role="group"
+            aria-label="Invoice status"
+            className="grid grid-cols-3 md:inline-flex items-center p-1 bg-[#F1F5F9] dark:bg-[#1E293B] rounded-lg w-full md:w-auto"
+          >
+            {STATUS_OPTIONS.map((opt) => {
+              const active = draft.status === opt.value;
+              return (
+                <button
+                  key={opt.value}
+                  type="button"
+                  disabled={isLockedPaid}
+                  onClick={() => handleStatusChange(opt.value)}
+                  className={`px-3 py-1.5 text-xs font-medium rounded-md text-center transition-colors whitespace-nowrap shrink-0 cursor-pointer disabled:cursor-not-allowed ${
+                    active
+                      ? 'bg-white dark:bg-[#0F172A] text-[#0F172A] dark:text-[#F8FAFC] shadow-xs'
+                      : 'text-[#64748B] dark:text-[#94A3B8] hover:text-[#0F172A] dark:hover:text-[#F8FAFC]'
+                  }`}
+                >
+                  {opt.label}
+                </button>
+              );
+            })}
           </div>
 
-          <div className="grid grid-cols-3 sm:flex sm:flex-wrap items-center gap-2 w-full sm:w-auto">
+          {/* Action Buttons */}
+          <div className="grid grid-cols-3 md:flex items-center gap-2 w-full md:w-auto">
             <button
               type="button"
               onClick={() => setIsPreviewOpen(true)}
@@ -268,25 +264,32 @@ export function InvoiceEditor({
         </div>
 
         <div className="px-4 sm:px-8 py-5 sm:py-6 space-y-7 sm:space-y-8">
-          {/* Locked Paid Notice */}
-          {isLockedPaid && (
-            <div className="flex items-start gap-3 p-4 bg-[#F0FDF4] dark:bg-[#14532D]/25 border border-[#BBF7D0] dark:border-[#166534] rounded-lg text-sm text-[#14532D] dark:text-[#BBF7D0]">
-              <Lock className="w-4 h-4 shrink-0 mt-0.5" />
-              <div>
-                <p className="font-medium">This invoice is marked as Paid and locked for editing.</p>
-                <p className="mt-0.5 text-xs text-[#166534] dark:text-[#86EFAC]">
-                  You can still export PDF or print it. Click &ldquo;Reopen as Sent&rdquo; above if you need to adjust amounts or line items.
-                </p>
+            {/* Locked Paid Notice */}
+            {isLockedPaid && (
+              <div className="flex items-start gap-3 p-4 bg-[#F0FDF4] dark:bg-[#14532D]/25 border border-[#BBF7D0] dark:border-[#166534] rounded-lg text-sm text-[#14532D] dark:text-[#BBF7D0]">
+                <Lock className="w-4 h-4 shrink-0 mt-0.5" />
+                <div>
+                  <p className="font-medium">This invoice is marked as Paid and locked for editing.</p>
+                  <p className="mt-0.5 text-xs text-[#166534] dark:text-[#86EFAC]">
+                    You can still export PDF or print it. Click &ldquo;Reopen as Sent&rdquo; above if you need to adjust amounts or line items.
+                  </p>
+                </div>
               </div>
-            </div>
-          )}
+            )}
 
-          {/* Section 1: Invoice Metadata */}
-          <div>
-            <h2 className="font-display text-sm font-bold text-[#0F172A] dark:text-[#F8FAFC]">
-              Invoice details
-            </h2>
-            <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-4">
+            {/* Section 1: Invoice Metadata */}
+            <div>
+              <div className="flex items-center justify-between gap-3">
+                <h2 className="font-display text-sm font-bold text-[#0F172A] dark:text-[#F8FAFC]">
+                  Invoice details
+                </h2>
+                {hasUnsavedChanges && !isLockedPaid && (
+                  <span className="text-xs font-medium text-[#64748B] dark:text-[#94A3B8] whitespace-nowrap">
+                    Unsaved changes
+                  </span>
+                )}
+              </div>
+              <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label
                   htmlFor="inv-number"
