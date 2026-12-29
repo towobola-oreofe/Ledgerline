@@ -181,7 +181,7 @@ export function InvoiceEditor({
         className="no-print bg-white dark:bg-[#111827] border border-[#E2E6EC] dark:border-[#1F2937] rounded-xl overflow-hidden"
       >
         {/* Editor Action Toolbar */}
-        <div className="sm:sticky sm:top-16 z-20 bg-white/95 dark:bg-[#111827]/95 backdrop-blur-sm border-b border-[#E2E6EC] dark:border-[#1F2937] px-4 sm:px-8 py-3 sm:py-3.5 flex flex-col sm:flex-row sm:flex-wrap sm:items-center sm:justify-between gap-3">
+        <div className="md:sticky md:top-16 z-20 bg-white/95 dark:bg-[#111827]/95 backdrop-blur-sm border-b border-[#E2E6EC] dark:border-[#1F2937] px-4 sm:px-8 py-3 sm:py-3.5 flex flex-col sm:flex-row sm:flex-wrap sm:items-center sm:justify-between gap-3">
           <div className="flex items-center justify-between sm:justify-start gap-3">
             {/* Status Segmented Control */}
             <div

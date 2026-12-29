@@ -40,12 +40,12 @@ export function TopBar({
 }: TopBarProps) {
   return (
     <header className="no-print sticky top-0 z-30 bg-white dark:bg-[#111827] border-b border-[#E2E6EC] dark:border-[#1F2937] transition-colors">
-      <div className="max-w-[1600px] mx-auto px-3 sm:px-6 lg:px-8 h-14 sm:h-16 flex items-center justify-between gap-2 sm:gap-8">
+      <div className="max-w-[1600px] mx-auto px-3 sm:px-6 lg:px-8 h-14 sm:h-16 flex items-center justify-between gap-2 sm:gap-6 lg:grid lg:grid-cols-[1fr_auto_1fr]">
         {/* Zone 1: Single text element wordmark */}
         <button
           type="button"
           onClick={() => onNavigate('editor')}
-          className="font-display text-base sm:text-lg font-extrabold tracking-tight text-[#0F172A] dark:text-[#F8FAFC] whitespace-nowrap shrink-0 cursor-pointer"
+          className="justify-self-start font-display text-[17px] sm:text-[19px] font-extrabold tracking-tight text-[#0F172A] dark:text-[#F8FAFC] whitespace-nowrap shrink-0 cursor-pointer"
         >
           Ledgerline
         </button>
@@ -53,7 +53,7 @@ export function TopBar({
         {/* Zone 2: Clean single-line text navigation links */}
         <nav
           aria-label="Primary navigation"
-          className="hidden sm:flex items-center gap-6 lg:gap-8 text-sm font-medium"
+          className="hidden md:flex md:flex-1 lg:flex-none self-stretch items-center justify-center gap-6 lg:gap-10 xl:gap-12 text-[15px] font-medium"
         >
           {NAV_ITEMS.map((item) => {
             const isActive = activeView === item.id;
@@ -62,7 +62,7 @@ export function TopBar({
                 key={item.id}
                 type="button"
                 onClick={() => onNavigate(item.id)}
-                className={`relative py-5 transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                className={`relative h-full flex items-center px-1 transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                   isActive
                     ? 'text-[#0F172A] dark:text-[#F8FAFC] font-semibold'
                     : 'text-[#64748B] dark:text-[#94A3B8] hover:text-[#0F172A] dark:hover:text-[#F8FAFC]'
@@ -81,7 +81,7 @@ export function TopBar({
         </nav>
 
         {/* Zone 3: Appearance controls, primary action, and user avatar */}
-        <div className="flex items-center gap-1 sm:gap-2.5 shrink-0">
+        <div className="justify-self-end flex items-center gap-1 sm:gap-2.5 shrink-0">
           <PalettePicker
             palette={palette}
             isDark={isDark}
@@ -102,7 +102,7 @@ export function TopBar({
             <button
               type="button"
               onClick={onLogIn}
-              className="hidden sm:inline-flex items-center px-2.5 py-2 text-sm font-medium text-[#475569] dark:text-[#CBD5E1] hover:text-[#0F172A] dark:hover:text-[#F8FAFC] hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              className="hidden md:inline-flex items-center px-2.5 py-2 text-[15px] font-medium text-[#475569] dark:text-[#CBD5E1] hover:text-[#0F172A] dark:hover:text-[#F8FAFC] hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
               Log in
             </button>
@@ -112,7 +112,7 @@ export function TopBar({
             type="button"
             onClick={onNewInvoice}
             aria-label="New Invoice"
-            className="inline-flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-4 py-2 text-xs sm:text-sm font-medium text-accent-fg bg-accent rounded-lg hover:bg-accent-hover transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+            className="inline-flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-4 py-2 text-[13px] sm:text-[15px] font-medium text-accent-fg bg-accent rounded-lg hover:bg-accent-hover transition-colors whitespace-nowrap shrink-0 cursor-pointer"
           >
             <Plus className="w-4 h-4 shrink-0" />
             <span className="sm:hidden">New</span>
@@ -145,9 +145,9 @@ export function TopBar({
       {/* Compact mobile navigation row */}
       <nav
         aria-label="Mobile navigation"
-        className="sm:hidden flex items-center justify-between px-3 border-t border-[#E2E6EC] dark:border-[#1F2937] overflow-x-auto"
+        className="md:hidden flex items-center justify-center px-2 border-t border-[#E2E6EC] dark:border-[#1F2937] overflow-x-auto"
       >
-        <div className="flex items-center gap-1">
+        <div className="flex flex-1 items-center justify-evenly">
           {NAV_ITEMS.map((item) => {
             const isActive = activeView === item.id;
             return (
@@ -155,7 +155,7 @@ export function TopBar({
                 key={item.id}
                 type="button"
                 onClick={() => onNavigate(item.id)}
-                className={`relative px-2.5 py-2.5 text-xs font-medium whitespace-nowrap shrink-0 cursor-pointer ${
+                className={`relative px-2 py-2.5 text-[13.5px] font-medium whitespace-nowrap shrink-0 cursor-pointer ${
                   isActive
                     ? 'text-[#0F172A] dark:text-[#F8FAFC] font-semibold'
                     : 'text-[#64748B] dark:text-[#94A3B8]'
@@ -165,7 +165,7 @@ export function TopBar({
                 {isActive && (
                   <span
                     aria-hidden="true"
-                    className="absolute bottom-0 left-2 right-2 h-[2px] bg-accent-bar"
+                    className="absolute bottom-0 left-1 right-1 h-[2px] bg-accent-bar"
                   />
                 )}
               </button>
@@ -176,7 +176,7 @@ export function TopBar({
           <button
             type="button"
             onClick={onLogIn}
-            className="relative px-2.5 py-2.5 text-xs font-semibold text-accent-text whitespace-nowrap shrink-0 cursor-pointer"
+            className="relative ml-1 pl-3 pr-2 py-2.5 border-l border-[#E2E6EC] dark:border-[#1F2937] text-[13.5px] font-semibold text-accent-text whitespace-nowrap shrink-0 cursor-pointer"
           >
             Log in
           </button>
