@@ -1,35 +1,203 @@
 @import "tailwindcss";
 @custom-variant dark (&:where(.dark, .dark *));
 
-@theme {
+@theme inline {
   --font-display: "Manrope", system-ui, -apple-system, sans-serif;
   --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  --color-canvas: #F6F7F9;
+  --color-canvas: var(--app-canvas);
   --color-surface: #FFFFFF;
-  --color-desk: #ECEFF3;
+  --color-desk: var(--app-desk);
   --color-line: #E2E6EC;
   --color-line-strong: #CBD2DC;
   --color-ink: #0F172A;
   --color-ink-secondary: #475569;
   --color-ink-muted: #64748B;
-  --color-accent: #1D4ED8;
-  --color-accent-hover: #1E40AF;
+
+  --color-accent: var(--app-accent);
+  --color-accent-hover: var(--app-accent-hover);
+  --color-accent-fg: var(--app-accent-fg);
+  --color-accent-bar: var(--app-accent-bar);
+  --color-accent-text: var(--app-accent-text);
+  --color-accent-soft: var(--app-accent-soft);
+  --color-accent-soft-hover: var(--app-accent-soft-hover);
+}
+
+/* Default palette: Cobalt */
+:root,
+html[data-palette="cobalt"] {
+  --app-canvas: #F6F7F9;
+  --app-desk: #ECEFF3;
+  --app-accent: #1D4ED8;
+  --app-accent-hover: #1E40AF;
+  --app-accent-fg: #FFFFFF;
+  --app-accent-bar: #1D4ED8;
+  --app-accent-text: #1D4ED8;
+  --app-accent-soft: #EFF6FF;
+  --app-accent-soft-hover: #DBEAFE;
+  --app-focus: #1D4ED8;
+  --app-selection-bg: rgba(29, 78, 216, 0.16);
+  --app-selection-fg: #0F172A;
+}
+
+html.dark,
+html.dark[data-palette="cobalt"] {
+  --app-canvas: #0B1120;
+  --app-desk: #0B1120;
+  --app-accent: #2563EB;
+  --app-accent-hover: #1D4ED8;
+  --app-accent-fg: #FFFFFF;
+  --app-accent-bar: #3B82F6;
+  --app-accent-text: #93C5FD;
+  --app-accent-soft: rgba(37, 99, 235, 0.2);
+  --app-accent-soft-hover: rgba(37, 99, 235, 0.32);
+  --app-focus: #60A5FA;
+  --app-selection-bg: rgba(59, 130, 246, 0.32);
+  --app-selection-fg: #F8FAFC;
+}
+
+/* Teal */
+html[data-palette="teal"] {
+  --app-canvas: #F3F7F6;
+  --app-desk: #E7F0EE;
+  --app-accent: #0F766E;
+  --app-accent-hover: #115E59;
+  --app-accent-fg: #FFFFFF;
+  --app-accent-bar: #0F766E;
+  --app-accent-text: #0F766E;
+  --app-accent-soft: #F0FDFA;
+  --app-accent-soft-hover: #CCFBF1;
+  --app-focus: #0F766E;
+  --app-selection-bg: rgba(15, 118, 110, 0.16);
+  --app-selection-fg: #0F172A;
+}
+
+html.dark[data-palette="teal"] {
+  --app-canvas: #081312;
+  --app-desk: #081312;
+  --app-accent: #0F766E;
+  --app-accent-hover: #115E59;
+  --app-accent-fg: #FFFFFF;
+  --app-accent-bar: #2DD4BF;
+  --app-accent-text: #5EEAD4;
+  --app-accent-soft: rgba(20, 184, 166, 0.18);
+  --app-accent-soft-hover: rgba(20, 184, 166, 0.28);
+  --app-focus: #2DD4BF;
+  --app-selection-bg: rgba(45, 212, 191, 0.28);
+  --app-selection-fg: #F8FAFC;
+}
+
+/* Indigo */
+html[data-palette="indigo"] {
+  --app-canvas: #F5F5FA;
+  --app-desk: #EAEAF4;
+  --app-accent: #4338CA;
+  --app-accent-hover: #3730A3;
+  --app-accent-fg: #FFFFFF;
+  --app-accent-bar: #4338CA;
+  --app-accent-text: #4338CA;
+  --app-accent-soft: #EEF2FF;
+  --app-accent-soft-hover: #E0E7FF;
+  --app-focus: #4338CA;
+  --app-selection-bg: rgba(67, 56, 202, 0.16);
+  --app-selection-fg: #0F172A;
+}
+
+html.dark[data-palette="indigo"] {
+  --app-canvas: #0B0D1D;
+  --app-desk: #0B0D1D;
+  --app-accent: #4F46E5;
+  --app-accent-hover: #4338CA;
+  --app-accent-fg: #FFFFFF;
+  --app-accent-bar: #818CF8;
+  --app-accent-text: #A5B4FC;
+  --app-accent-soft: rgba(99, 102, 241, 0.2);
+  --app-accent-soft-hover: rgba(99, 102, 241, 0.32);
+  --app-focus: #818CF8;
+  --app-selection-bg: rgba(129, 140, 248, 0.32);
+  --app-selection-fg: #F8FAFC;
+}
+
+/* Mulberry */
+html[data-palette="mulberry"] {
+  --app-canvas: #F8F4F6;
+  --app-desk: #EFE8EC;
+  --app-accent: #9D174D;
+  --app-accent-hover: #831843;
+  --app-accent-fg: #FFFFFF;
+  --app-accent-bar: #9D174D;
+  --app-accent-text: #9D174D;
+  --app-accent-soft: #FDF2F8;
+  --app-accent-soft-hover: #FCE7F3;
+  --app-focus: #9D174D;
+  --app-selection-bg: rgba(157, 23, 77, 0.15);
+  --app-selection-fg: #0F172A;
+}
+
+html.dark[data-palette="mulberry"] {
+  --app-canvas: #140B10;
+  --app-desk: #140B10;
+  --app-accent: #BE185D;
+  --app-accent-hover: #9D174D;
+  --app-accent-fg: #FFFFFF;
+  --app-accent-bar: #F472B6;
+  --app-accent-text: #F9A8D4;
+  --app-accent-soft: rgba(219, 39, 119, 0.2);
+  --app-accent-soft-hover: rgba(219, 39, 119, 0.32);
+  --app-focus: #F472B6;
+  --app-selection-bg: rgba(244, 114, 182, 0.28);
+  --app-selection-fg: #F8FAFC;
+}
+
+/* Graphite */
+html[data-palette="graphite"] {
+  --app-canvas: #F5F5F5;
+  --app-desk: #EBEBEB;
+  --app-accent: #1E293B;
+  --app-accent-hover: #0F172A;
+  --app-accent-fg: #FFFFFF;
+  --app-accent-bar: #1E293B;
+  --app-accent-text: #1E293B;
+  --app-accent-soft: #ECEEF2;
+  --app-accent-soft-hover: #DFE3EA;
+  --app-focus: #1E293B;
+  --app-selection-bg: rgba(30, 41, 59, 0.16);
+  --app-selection-fg: #0F172A;
+}
+
+html.dark[data-palette="graphite"] {
+  --app-canvas: #0A0B0D;
+  --app-desk: #0A0B0D;
+  --app-accent: #E2E8F0;
+  --app-accent-hover: #FFFFFF;
+  --app-accent-fg: #0F172A;
+  --app-accent-bar: #E2E8F0;
+  --app-accent-text: #E2E8F0;
+  --app-accent-soft: rgba(226, 232, 240, 0.12);
+  --app-accent-soft-hover: rgba(226, 232, 240, 0.2);
+  --app-focus: #E2E8F0;
+  --app-selection-bg: rgba(226, 232, 240, 0.24);
+  --app-selection-fg: #F8FAFC;
 }
 
 @layer base {
   html {
     font-family: var(--font-sans);
     color: var(--color-ink);
-    background-color: var(--color-canvas);
+    background-color: var(--app-canvas);
     color-scheme: light;
   }
 
   html.dark {
     color: #F1F5F9;
-    background-color: #0B1120;
+    background-color: var(--app-canvas);
     color-scheme: dark;
+  }
+
+  ::selection {
+    background-color: var(--app-selection-bg);
+    color: var(--app-selection-fg);
   }
 
   h1, h2, h3, .font-display {
@@ -41,7 +209,7 @@
   select:focus-visible,
   button:focus-visible,
   a:focus-visible {
-    outline: 2px solid #1D4ED8;
+    outline: 2px solid var(--app-focus);
     outline-offset: 2px;
   }
 }

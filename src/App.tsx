@@ -1,11 +1,19 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import {
+  createUserWithEmailAndPassword,
   onAuthStateChanged,
+  sendEmailVerification,
+  signInWithEmailAndPassword,
   signInWithPopup,
   signOut,
   type User,
 } from 'firebase/auth';
-import { auth, googleProvider } from './firebase/config';
+import {
+  appleProvider,
+  auth,
+  facebookProvider,
+  googleProvider,
+} from './firebase/config';
 import {
   deleteClient,
   deleteInvoice,
@@ -29,6 +37,11 @@ import {
   type InvoiceStatus,
 } from './types/invoice';
 import {
+  PALETTE_STORAGE_KEY,
+  resolvePaletteId,
+  type ColorPaletteId,
+} from './types/palette';
+import {
   createBlankDraft,
   generateItemId,
   suggestNextInvoiceNumber,
@@ -41,6 +54,7 @@ import { InvoiceEditor } from './components/InvoiceEditor';
 import { InvoiceTracker } from './components/InvoiceTracker';
 import { ClientsView } from './components/ClientsView';
 import { ProfileView } from './components/ProfileView';
+import { AuthView, type OAuthProviderKey } from './components/AuthView';
 
 interface ToastState {
   message: string;
@@ -94,11 +108,50 @@ function formatUserError(err: unknown): string {
   return err.message;
 }
 
+function mapAuthError(err: unknown): string {
+  const code =
+    typeof err === 'object' && err !== null && 'code' in err
+      ? String((err as { code?: unknown }).code ?? '')
+      : '';
+
+  switch (code) {
+    case 'auth/popup-closed-by-user':
+    case 'auth/cancelled-popup-request':
+      return '';
+    case 'auth/email-already-in-use':
+      return 'An account already exists with this email. Try logging in instead.';
+    case 'auth/invalid-email':
+      return 'Please enter a valid email address.';
+    case 'auth/weak-password':
+      return 'Password must be at least 6 characters.';
+    case 'auth/invalid-credential':
+    case 'auth/user-not-found':
+    case 'auth/wrong-password':
+      return 'Incorrect email or password.';
+    case 'auth/too-many-requests':
+      return 'Too many attempts. Please wait a moment and try again.';
+    case 'auth/popup-blocked':
+      return 'Your browser blocked the sign-in popup. Please allow popups for this site and try again.';
+    case 'auth/account-exists-with-different-credential':
+      return 'An account already exists with this email using a different sign-in method.';
+    case 'auth/operation-not-allowed':
+    case 'auth/configuration-not-found':
+      return 'This sign-in method is not enabled yet. Enable it in Firebase Console under Authentication → Sign-in method.';
+    case 'auth/unauthorized-domain':
+      return 'This domain is not authorized for sign-in in Firebase Authentication settings.';
+    default:
+      return formatUserError(err);
+  }
+}
+
 function LedgerlineApp() {
   const [user, setUser] = useState<User | null>(null);
   const [authReady, setAuthReady] = useState(false);
+  const [isEmailVerified, setIsEmailVerified] = useState(false);
+  const [isCheckingVerification, setIsCheckingVerification] = useState(false);
 
   const [activeView, setActiveView] = useState<AppView>('editor');
+  const [authMode, setAuthMode] = useState<'signup' | 'login'>('signup');
   const [profile, setProfile] = useState<BusinessProfile>(EMPTY_BUSINESS_PROFILE);
   const [invoices, setInvoices] = useState<InvoiceRecord[]>([]);
   const [clients, setClients] = useState<ClientRecord[]>([]);
@@ -115,9 +168,17 @@ function LedgerlineApp() {
   const [toast, setToast] = useState<ToastState | null>(null);
   const toastTimerRef = useRef<number | null>(null);
   const didSetInitialLandingRef = useRef(false);
+  const previousViewRef = useRef<AppView>('editor');
   const [isDark, setIsDark] = useState<boolean>(() =>
     typeof document !== 'undefined' && document.documentElement.classList.contains('dark')
   );
+
+  const [palette, setPalette] = useState<ColorPaletteId>(() => {
+    if (typeof document !== 'undefined') {
+      return resolvePaletteId(document.documentElement.getAttribute('data-palette'));
+    }
+    return 'cobalt';
+  });
 
   const handleToggleTheme = useCallback(() => {
     setIsDark((prev) => {
@@ -132,6 +193,18 @@ function LedgerlineApp() {
       }
       return next;
     });
+  }, []);
+
+  const handleSelectPalette = useCallback((next: ColorPaletteId) => {
+    setPalette(next);
+    if (typeof document !== 'undefined') {
+      document.documentElement.setAttribute('data-palette', next);
+    }
+    try {
+      localStorage.setItem(PALETTE_STORAGE_KEY, next);
+    } catch {
+      // Ignore storage errors
+    }
   }, []);
 
   const showToast = useCallback(
@@ -157,6 +230,7 @@ function LedgerlineApp() {
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, (nextUser) => {
       setUser(nextUser);
+      setIsEmailVerified(Boolean(nextUser?.emailVerified));
       if (!didSetInitialLandingRef.current) {
         didSetInitialLandingRef.current = true;
         if (nextUser) {
@@ -168,11 +242,11 @@ function LedgerlineApp() {
     return unsubscribe;
   }, []);
 
-  // Load user data when authenticated
+  // Load user data when authenticated and email is verified
   const uid = user?.uid ?? null;
   useEffect(() => {
     if (!authReady) return;
-    if (!uid) {
+    if (!uid || !isEmailVerified) {
       setInvoices([]);
       setClients([]);
       setSavedStatus(null);
@@ -233,17 +307,117 @@ function LedgerlineApp() {
     return () => {
       cancelled = true;
     };
-  }, [authReady, uid, showToast]);
+  }, [authReady, uid, isEmailVerified, showToast]);
 
-  const handleSignIn = useCallback(async () => {
-    try {
-      await signInWithPopup(auth, googleProvider);
-      showToast('Signed in successfully.');
-    } catch (err) {
-      const msg = formatUserError(err);
-      if (!msg.includes('popup-closed-by-user')) {
-        showToast(msg, 'error');
+  const openAuthPage = useCallback((mode: 'signup' | 'login') => {
+    setAuthMode(mode);
+    setActiveView((current) => {
+      if (current !== 'signup') {
+        previousViewRef.current = current;
       }
+      return 'signup';
+    });
+  }, []);
+
+  const openSignUpPage = useCallback(() => openAuthPage('signup'), [openAuthPage]);
+  const openLogInPage = useCallback(() => openAuthPage('login'), [openAuthPage]);
+
+  const handleCloseAuthPage = useCallback(() => {
+    setActiveView(previousViewRef.current === 'signup' ? 'editor' : previousViewRef.current);
+  }, []);
+
+  const finishAuthNavigation = useCallback(() => {
+    setActiveView(previousViewRef.current === 'signup' ? 'invoices' : previousViewRef.current);
+  }, []);
+
+  const handleEmailSignUp = useCallback(
+    async (email: string, password: string) => {
+      try {
+        const cred = await createUserWithEmailAndPassword(auth, email, password);
+        try {
+          await sendEmailVerification(cred.user);
+          showToast('Account created. Check your inbox to verify your email.');
+        } catch {
+          showToast('Account created. Please verify your email to sync data.');
+        }
+        finishAuthNavigation();
+      } catch (err) {
+        const message = mapAuthError(err);
+        throw new Error(message || 'Unable to create account.');
+      }
+    },
+    [finishAuthNavigation, showToast]
+  );
+
+  const handleEmailSignIn = useCallback(
+    async (email: string, password: string) => {
+      try {
+        const cred = await signInWithEmailAndPassword(auth, email, password);
+        setIsEmailVerified(Boolean(cred.user.emailVerified));
+        showToast(
+          cred.user.emailVerified
+            ? 'Signed in successfully.'
+            : 'Signed in. Please verify your email to sync data.'
+        );
+        finishAuthNavigation();
+      } catch (err) {
+        const message = mapAuthError(err);
+        throw new Error(message || 'Unable to sign in.');
+      }
+    },
+    [finishAuthNavigation, showToast]
+  );
+
+  const handleOAuthSignIn = useCallback(
+    async (providerKey: OAuthProviderKey) => {
+      const provider =
+        providerKey === 'apple'
+          ? appleProvider
+          : providerKey === 'facebook'
+            ? facebookProvider
+            : googleProvider;
+      try {
+        const cred = await signInWithPopup(auth, provider);
+        setIsEmailVerified(Boolean(cred.user.emailVerified));
+        showToast('Signed in successfully.');
+        finishAuthNavigation();
+      } catch (err) {
+        const message = mapAuthError(err);
+        if (message) {
+          throw new Error(message);
+        }
+      }
+    },
+    [finishAuthNavigation, showToast]
+  );
+
+  const handleResendVerification = useCallback(async () => {
+    if (!auth.currentUser) return;
+    try {
+      await sendEmailVerification(auth.currentUser);
+      showToast('Verification email sent. Check your inbox.');
+    } catch (err) {
+      showToast(mapAuthError(err) || 'Unable to send verification email.', 'error');
+    }
+  }, [showToast]);
+
+  const handleRefreshVerification = useCallback(async () => {
+    if (!auth.currentUser) return;
+    setIsCheckingVerification(true);
+    try {
+      await auth.currentUser.reload();
+      await auth.currentUser.getIdToken(true);
+      const verified = Boolean(auth.currentUser.emailVerified);
+      setIsEmailVerified(verified);
+      showToast(
+        verified
+          ? 'Email verified! Your data is now syncing.'
+          : 'Not verified yet. Open the link in your email and try again.'
+      );
+    } catch (err) {
+      showToast(mapAuthError(err) || 'Unable to refresh account status.', 'error');
+    } finally {
+      setIsCheckingVerification(false);
     }
   }, [showToast]);
 
@@ -254,6 +428,7 @@ function LedgerlineApp() {
       setDraft(createBlankDraft(null, []));
       setSavedStatus(null);
       setHasUnsavedChanges(false);
+      setIsEmailVerified(false);
       showToast('Signed out.');
     } catch (err) {
       showToast(formatUserError(err), 'error');
@@ -281,7 +456,11 @@ function LedgerlineApp() {
 
   const handleSaveInvoice = useCallback(async () => {
     if (!uid) {
-      await handleSignIn();
+      openSignUpPage();
+      return;
+    }
+    if (!isEmailVerified) {
+      showToast('Please verify your email address before saving invoices.', 'error');
       return;
     }
     setIsSaving(true);
@@ -303,7 +482,7 @@ function LedgerlineApp() {
     } finally {
       setIsSaving(false);
     }
-  }, [uid, draft, savedStatus, handleSignIn, showToast]);
+  }, [uid, isEmailVerified, draft, savedStatus, openSignUpPage, showToast]);
 
   const handleReopenPaidInvoice = useCallback(async () => {
     if (!uid || !draft.id) return;
@@ -451,8 +630,11 @@ function LedgerlineApp() {
   const handleSaveClient = useCallback(
     async (input: ClientInput) => {
       if (!uid) {
-        await handleSignIn();
+        openSignUpPage();
         return;
+      }
+      if (!isEmailVerified) {
+        throw new Error('Please verify your email address before saving clients.');
       }
       const saved = await saveClient(uid, input);
       setClients((prev) => {
@@ -464,7 +646,7 @@ function LedgerlineApp() {
       });
       showToast(`Saved client ${saved.name}.`);
     },
-    [uid, handleSignIn, showToast]
+    [uid, isEmailVerified, openSignUpPage, showToast]
   );
 
   const handleDeleteClient = useCallback(
@@ -505,13 +687,17 @@ function LedgerlineApp() {
     async (nextProfile: BusinessProfile): Promise<boolean> => {
       setIsSavingProfile(true);
       try {
-        if (uid) {
+        if (uid && isEmailVerified) {
           const saved = await saveBusinessProfile(uid, nextProfile);
           setProfile(saved);
           showToast('Business defaults saved.');
         } else {
           setProfile(nextProfile);
-          showToast('Defaults applied for this session. Sign in to save permanently.');
+          showToast(
+            uid
+              ? 'Defaults applied for this session. Verify your email to save permanently.'
+              : 'Defaults applied for this session. Sign up to save permanently.'
+          );
         }
         return true;
       } catch (err) {
@@ -521,12 +707,16 @@ function LedgerlineApp() {
         setIsSavingProfile(false);
       }
     },
-    [uid, showToast]
+    [uid, isEmailVerified, showToast]
   );
 
   const handleSaveAvatar = useCallback(
     async (avatarDataUrl: string): Promise<boolean> => {
       if (!uid) return false;
+      if (!isEmailVerified) {
+        showToast('Please verify your email address before updating your photo.', 'error');
+        return false;
+      }
       try {
         const nextProfile: BusinessProfile = { ...profile, avatarDataUrl };
         const saved = await saveBusinessProfile(uid, nextProfile);
@@ -538,7 +728,7 @@ function LedgerlineApp() {
         return false;
       }
     },
-    [uid, profile, showToast]
+    [uid, isEmailVerified, profile, showToast]
   );
 
   const activeUserAvatar = profile.avatarDataUrl || user?.photoURL || '';
@@ -546,19 +736,62 @@ function LedgerlineApp() {
     user?.displayName || profile.contactName || profile.businessName || user?.email || '';
 
   return (
-    <div className="min-h-screen bg-[#F6F7F9] dark:bg-[#0B1120] text-[#0F172A] dark:text-[#F1F5F9] flex flex-col transition-colors">
-      <TopBar
-        activeView={activeView}
-        onNavigate={setActiveView}
-        onNewInvoice={handleNewInvoice}
-        isSignedIn={Boolean(user)}
-        userAvatarSrc={activeUserAvatar}
-        userName={activeUserName}
-        isDark={isDark}
-        onToggleTheme={handleToggleTheme}
-      />
+    <div className="min-h-screen bg-canvas text-[#0F172A] dark:text-[#F1F5F9] flex flex-col transition-colors">
+      {activeView !== 'signup' && (
+        <TopBar
+          activeView={activeView}
+          onNavigate={setActiveView}
+          onNewInvoice={handleNewInvoice}
+          isSignedIn={Boolean(user)}
+          userAvatarSrc={activeUserAvatar}
+          userName={activeUserName}
+          isDark={isDark}
+          onToggleTheme={handleToggleTheme}
+          palette={palette}
+          onSelectPalette={handleSelectPalette}
+          onLogIn={openLogInPage}
+        />
+      )}
 
       <main className="flex-1">
+        {user && !isEmailVerified && activeView !== 'signup' && (
+          <div className="no-print bg-[#FEF3C7] dark:bg-[#78350F]/35 border-b border-[#FDE68A] dark:border-[#92400E] px-4 sm:px-6 lg:px-8 py-2.5">
+            <div className="max-w-[1280px] mx-auto flex flex-wrap items-center justify-between gap-2 text-xs text-[#92400E] dark:text-[#FDE68A]">
+              <span>
+                Please verify <strong>{user.email}</strong> to save and sync your invoices and clients.
+              </span>
+              <div className="flex items-center gap-3 shrink-0">
+                <button
+                  type="button"
+                  onClick={handleResendVerification}
+                  className="font-semibold underline hover:opacity-80 cursor-pointer"
+                >
+                  Resend email
+                </button>
+                <button
+                  type="button"
+                  disabled={isCheckingVerification}
+                  onClick={handleRefreshVerification}
+                  className="font-semibold underline hover:opacity-80 cursor-pointer disabled:opacity-50"
+                >
+                  {isCheckingVerification ? 'Checking…' : "I've verified"}
+                </button>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {activeView === 'signup' && (
+          <AuthView
+            key={authMode}
+            initialMode={authMode}
+            onBack={handleCloseAuthPage}
+            onEmailSignUp={handleEmailSignUp}
+            onEmailSignIn={handleEmailSignIn}
+            onOAuthSignIn={handleOAuthSignIn}
+          />
+        )}
+
         {activeView === 'editor' && (
           <InvoiceEditor
             draft={draft}
@@ -572,7 +805,7 @@ function LedgerlineApp() {
             onSave={handleSaveInvoice}
             onReopenPaidInvoice={handleReopenPaidInvoice}
             onExportPdf={handleExportCurrentPdf}
-            onSignInRequest={handleSignIn}
+            onSignInRequest={openSignUpPage}
           />
         )}
 
@@ -583,7 +816,7 @@ function LedgerlineApp() {
             isSignedIn={Boolean(user)}
             isLoading={isLoadingData}
             defaultCurrency={profile.defaultCurrency}
-            onSignIn={handleSignIn}
+            onSignIn={openSignUpPage}
             onCreateNew={handleNewInvoice}
             onEditInvoice={handleEditInvoice}
             onDuplicateInvoice={handleDuplicateInvoice}
@@ -598,7 +831,7 @@ function LedgerlineApp() {
             clients={clients}
             isSignedIn={Boolean(user)}
             isLoading={isLoadingData}
-            onSignIn={handleSignIn}
+            onSignIn={openSignUpPage}
             onSaveClient={handleSaveClient}
             onDeleteClient={handleDeleteClient}
             onInvoiceClient={handleInvoiceClient}
@@ -613,7 +846,7 @@ function LedgerlineApp() {
             userPhotoUrl={user?.photoURL ?? null}
             isSignedIn={Boolean(user)}
             isSaving={isSavingProfile}
-            onSignIn={handleSignIn}
+            onSignIn={openSignUpPage}
             onSignOut={handleSignOut}
             onSaveProfile={handleSaveProfile}
             onSaveAvatar={handleSaveAvatar}

@@ -1,5 +1,7 @@
 import { Moon, Plus, Sun } from 'lucide-react';
 import type { AppView } from '../types/invoice';
+import type { ColorPaletteId } from '../types/palette';
+import { PalettePicker } from './PalettePicker';
 import { UserAvatar } from './UserAvatar';
 
 interface TopBarProps {
@@ -11,6 +13,9 @@ interface TopBarProps {
   userName: string;
   isDark: boolean;
   onToggleTheme: () => void;
+  palette: ColorPaletteId;
+  onSelectPalette: (palette: ColorPaletteId) => void;
+  onLogIn: () => void;
 }
 
 const NAV_ITEMS: { id: AppView; label: string }[] = [
@@ -29,15 +34,18 @@ export function TopBar({
   userName,
   isDark,
   onToggleTheme,
+  palette,
+  onSelectPalette,
+  onLogIn,
 }: TopBarProps) {
   return (
     <header className="no-print sticky top-0 z-30 bg-white dark:bg-[#111827] border-b border-[#E2E6EC] dark:border-[#1F2937] transition-colors">
-      <div className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 h-14 sm:h-16 flex items-center justify-between gap-4 sm:gap-8">
+      <div className="max-w-[1600px] mx-auto px-3 sm:px-6 lg:px-8 h-14 sm:h-16 flex items-center justify-between gap-2 sm:gap-8">
         {/* Zone 1: Single text element wordmark */}
         <button
           type="button"
           onClick={() => onNavigate('editor')}
-          className="font-display text-lg font-extrabold tracking-tight text-[#0F172A] dark:text-[#F8FAFC] whitespace-nowrap shrink-0 cursor-pointer"
+          className="font-display text-base sm:text-lg font-extrabold tracking-tight text-[#0F172A] dark:text-[#F8FAFC] whitespace-nowrap shrink-0 cursor-pointer"
         >
           Ledgerline
         </button>
@@ -64,7 +72,7 @@ export function TopBar({
                 {isActive && (
                   <span
                     aria-hidden="true"
-                    className="absolute bottom-0 left-0 right-0 h-[2px] bg-[#1D4ED8] dark:bg-[#3B82F6]"
+                    className="absolute bottom-0 left-0 right-0 h-[2px] bg-accent-bar"
                   />
                 )}
               </button>
@@ -72,8 +80,14 @@ export function TopBar({
           })}
         </nav>
 
-        {/* Zone 3: Theme toggle, primary action, and user avatar */}
-        <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+        {/* Zone 3: Appearance controls, primary action, and user avatar */}
+        <div className="flex items-center gap-1 sm:gap-2.5 shrink-0">
+          <PalettePicker
+            palette={palette}
+            isDark={isDark}
+            onSelectPalette={onSelectPalette}
+          />
+
           <button
             type="button"
             onClick={onToggleTheme}
@@ -84,13 +98,25 @@ export function TopBar({
             {isDark ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
           </button>
 
+          {!isSignedIn && (
+            <button
+              type="button"
+              onClick={onLogIn}
+              className="hidden sm:inline-flex items-center px-2.5 py-2 text-sm font-medium text-[#475569] dark:text-[#CBD5E1] hover:text-[#0F172A] dark:hover:text-[#F8FAFC] hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+            >
+              Log in
+            </button>
+          )}
+
           <button
             type="button"
             onClick={onNewInvoice}
-            className="inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-2 text-xs sm:text-sm font-medium text-white bg-[#1D4ED8] dark:bg-[#2563EB] rounded-lg hover:bg-[#1E40AF] dark:hover:bg-[#1D4ED8] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+            aria-label="New Invoice"
+            className="inline-flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-4 py-2 text-xs sm:text-sm font-medium text-accent-fg bg-accent rounded-lg hover:bg-accent-hover transition-colors whitespace-nowrap shrink-0 cursor-pointer"
           >
             <Plus className="w-4 h-4 shrink-0" />
-            <span>New Invoice</span>
+            <span className="sm:hidden">New</span>
+            <span className="hidden sm:inline">New Invoice</span>
           </button>
 
           {isSignedIn && (
@@ -101,7 +127,7 @@ export function TopBar({
               aria-label="Open profile"
               className={`rounded-full p-0.5 transition-all shrink-0 cursor-pointer ${
                 activeView === 'profile'
-                  ? 'ring-2 ring-[#1D4ED8] dark:ring-[#3B82F6]'
+                  ? 'ring-2 ring-accent-bar'
                   : 'ring-1 ring-[#E2E6EC] dark:ring-[#334155] hover:ring-[#CBD2DC] dark:hover:ring-[#475569]'
               }`}
             >
@@ -119,31 +145,42 @@ export function TopBar({
       {/* Compact mobile navigation row */}
       <nav
         aria-label="Mobile navigation"
-        className="sm:hidden flex items-center gap-1 px-4 border-t border-[#E2E6EC] dark:border-[#1F2937] overflow-x-auto"
+        className="sm:hidden flex items-center justify-between px-3 border-t border-[#E2E6EC] dark:border-[#1F2937] overflow-x-auto"
       >
-        {NAV_ITEMS.map((item) => {
-          const isActive = activeView === item.id;
-          return (
-            <button
-              key={item.id}
-              type="button"
-              onClick={() => onNavigate(item.id)}
-              className={`relative px-3 py-2.5 text-xs font-medium whitespace-nowrap shrink-0 cursor-pointer ${
-                isActive
-                  ? 'text-[#0F172A] dark:text-[#F8FAFC] font-semibold'
-                  : 'text-[#64748B] dark:text-[#94A3B8]'
-              }`}
-            >
-              {item.label}
-              {isActive && (
-                <span
-                  aria-hidden="true"
-                  className="absolute bottom-0 left-2 right-2 h-[2px] bg-[#1D4ED8] dark:bg-[#3B82F6]"
-                />
-              )}
-            </button>
-          );
-        })}
+        <div className="flex items-center gap-1">
+          {NAV_ITEMS.map((item) => {
+            const isActive = activeView === item.id;
+            return (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => onNavigate(item.id)}
+                className={`relative px-2.5 py-2.5 text-xs font-medium whitespace-nowrap shrink-0 cursor-pointer ${
+                  isActive
+                    ? 'text-[#0F172A] dark:text-[#F8FAFC] font-semibold'
+                    : 'text-[#64748B] dark:text-[#94A3B8]'
+                }`}
+              >
+                {item.label}
+                {isActive && (
+                  <span
+                    aria-hidden="true"
+                    className="absolute bottom-0 left-2 right-2 h-[2px] bg-accent-bar"
+                  />
+                )}
+              </button>
+            );
+          })}
+        </div>
+        {!isSignedIn && (
+          <button
+            type="button"
+            onClick={onLogIn}
+            className="relative px-2.5 py-2.5 text-xs font-semibold text-accent-text whitespace-nowrap shrink-0 cursor-pointer"
+          >
+            Log in
+          </button>
+        )}
       </nav>
     </header>
   );

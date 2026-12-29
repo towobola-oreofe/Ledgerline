@@ -181,8 +181,8 @@ export function InvoiceEditor({
         className="no-print bg-white dark:bg-[#111827] border border-[#E2E6EC] dark:border-[#1F2937] rounded-xl overflow-hidden"
       >
         {/* Editor Action Toolbar */}
-        <div className="sticky top-14 sm:top-16 z-20 bg-white/95 dark:bg-[#111827]/95 backdrop-blur-sm border-b border-[#E2E6EC] dark:border-[#1F2937] px-5 sm:px-8 py-3.5 flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-3">
+        <div className="sm:sticky sm:top-16 z-20 bg-white/95 dark:bg-[#111827]/95 backdrop-blur-sm border-b border-[#E2E6EC] dark:border-[#1F2937] px-4 sm:px-8 py-3 sm:py-3.5 flex flex-col sm:flex-row sm:flex-wrap sm:items-center sm:justify-between gap-3">
+          <div className="flex items-center justify-between sm:justify-start gap-3">
             {/* Status Segmented Control */}
             <div
               role="group"
@@ -210,17 +210,18 @@ export function InvoiceEditor({
             </div>
 
             {hasUnsavedChanges && !isLockedPaid && (
-              <span className="hidden sm:inline text-xs text-[#64748B] dark:text-[#94A3B8]">
-                Unsaved changes
+              <span className="text-xs text-[#64748B] dark:text-[#94A3B8] whitespace-nowrap">
+                Unsaved
+                <span className="hidden sm:inline"> changes</span>
               </span>
             )}
           </div>
 
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="grid grid-cols-3 sm:flex sm:flex-wrap items-center gap-2 w-full sm:w-auto">
             <button
               type="button"
               onClick={() => setIsPreviewOpen(true)}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium text-[#1D4ED8] dark:text-[#93C5FD] bg-[#EFF6FF] dark:bg-[#1D4ED8]/20 rounded-lg hover:bg-[#DBEAFE] dark:hover:bg-[#1D4ED8]/30 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              className="inline-flex items-center justify-center gap-1.5 px-2.5 sm:px-3.5 py-2 text-xs font-medium text-accent-text bg-accent-soft rounded-lg hover:bg-accent-soft-hover transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
               <Eye className="w-3.5 h-3.5 shrink-0" />
               <span>Preview</span>
@@ -229,10 +230,11 @@ export function InvoiceEditor({
             <button
               type="button"
               onClick={onExportPdf}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium text-[#0F172A] dark:text-[#F1F5F9] bg-white dark:bg-[#1E293B] border border-[#CBD2DC] dark:border-[#334155] rounded-lg hover:bg-[#F6F7F9] dark:hover:bg-[#334155] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              className="inline-flex items-center justify-center gap-1.5 px-2.5 sm:px-3.5 py-2 text-xs font-medium text-[#0F172A] dark:text-[#F1F5F9] bg-white dark:bg-[#1E293B] border border-[#CBD2DC] dark:border-[#334155] rounded-lg hover:bg-[#F6F7F9] dark:hover:bg-[#334155] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
               <Download className="w-3.5 h-3.5 shrink-0" />
-              <span>Export PDF</span>
+              <span className="sm:hidden">PDF</span>
+              <span className="hidden sm:inline">Export PDF</span>
             </button>
 
             {isLockedPaid ? (
@@ -240,28 +242,32 @@ export function InvoiceEditor({
                 type="button"
                 onClick={onReopenPaidInvoice}
                 disabled={isSaving}
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium text-[#0F172A] dark:text-[#F1F5F9] bg-[#F1F5F9] dark:bg-[#1E293B] rounded-lg hover:bg-[#E2E6EC] dark:hover:bg-[#334155] transition-colors whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-60"
+                className="inline-flex items-center justify-center gap-1.5 px-2.5 sm:px-3.5 py-2 text-xs font-medium text-[#0F172A] dark:text-[#F1F5F9] bg-[#F1F5F9] dark:bg-[#1E293B] rounded-lg hover:bg-[#E2E6EC] dark:hover:bg-[#334155] transition-colors whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-60"
               >
                 <RotateCcw className="w-3.5 h-3.5 shrink-0" />
-                <span>Reopen as Sent</span>
+                <span className="sm:hidden">Reopen</span>
+                <span className="hidden sm:inline">Reopen as Sent</span>
               </button>
             ) : (
               <button
                 type="button"
                 onClick={isSignedIn ? onSave : onSignInRequest}
                 disabled={isSaving}
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium text-white dark:text-[#0F172A] bg-[#0F172A] dark:bg-[#F1F5F9] rounded-lg hover:bg-[#1E293B] dark:hover:bg-white transition-colors whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-60"
+                className="inline-flex items-center justify-center gap-1.5 px-2.5 sm:px-3.5 py-2 text-xs font-medium text-white dark:text-[#0F172A] bg-[#0F172A] dark:bg-[#F1F5F9] rounded-lg hover:bg-[#1E293B] dark:hover:bg-white transition-colors whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-60"
               >
                 <Save className="w-3.5 h-3.5 shrink-0" />
-                <span>
-                  {isSaving ? 'Saving…' : isSignedIn ? 'Save Invoice' : 'Sign in to Save'}
+                <span className="sm:hidden">
+                  {isSaving ? 'Saving…' : isSignedIn ? 'Save' : 'Sign up'}
+                </span>
+                <span className="hidden sm:inline">
+                  {isSaving ? 'Saving…' : isSignedIn ? 'Save Invoice' : 'Sign up to Save'}
                 </span>
               </button>
             )}
           </div>
         </div>
 
-        <div className="px-5 sm:px-8 py-6 space-y-8">
+        <div className="px-4 sm:px-8 py-5 sm:py-6 space-y-7 sm:space-y-8">
           {/* Locked Paid Notice */}
           {isLockedPaid && (
             <div className="flex items-start gap-3 p-4 bg-[#F0FDF4] dark:bg-[#14532D]/25 border border-[#BBF7D0] dark:border-[#166534] rounded-lg text-sm text-[#14532D] dark:text-[#BBF7D0]">
@@ -642,9 +648,9 @@ export function InvoiceEditor({
                     />
                   </div>
 
-                  <div className="grid grid-cols-[1fr_1fr_auto] sm:contents gap-2">
+                  <div className="grid grid-cols-2 sm:contents gap-2.5">
                     <div>
-                      <label htmlFor={`qty-${item.id}`} className="sm:sr-only block text-[11px] text-[#64748B] mb-1">
+                      <label htmlFor={`qty-${item.id}`} className="sm:sr-only block text-[11px] font-medium text-[#64748B] dark:text-[#94A3B8] mb-1">
                         Qty
                       </label>
                       <input
@@ -664,7 +670,7 @@ export function InvoiceEditor({
                     </div>
 
                     <div>
-                      <label htmlFor={`rate-${item.id}`} className="sm:sr-only block text-[11px] text-[#64748B] mb-1">
+                      <label htmlFor={`rate-${item.id}`} className="sm:sr-only block text-[11px] font-medium text-[#64748B] dark:text-[#94A3B8] mb-1">
                         Rate
                       </label>
                       <input
@@ -683,21 +689,27 @@ export function InvoiceEditor({
                       />
                     </div>
 
-                    <div className="flex items-center justify-end h-[38px] text-right font-mono text-sm font-medium text-[#0F172A] dark:text-[#F8FAFC] tabular-nums">
-                      {formatCurrency(totals.lineAmounts[index] ?? 0, draft.currency)}
+                    <div className="col-span-2 flex items-center justify-between sm:contents pt-0.5 sm:pt-0">
+                      <span className="sm:hidden text-xs text-[#64748B] dark:text-[#94A3B8]">
+                        Amount
+                      </span>
+                      <div className="flex items-center gap-2 sm:contents">
+                        <div className="flex items-center justify-end sm:h-[38px] text-right font-mono text-sm font-medium text-[#0F172A] dark:text-[#F8FAFC] tabular-nums">
+                          {formatCurrency(totals.lineAmounts[index] ?? 0, draft.currency)}
+                        </div>
+                        <div className="flex justify-end sm:justify-center sm:pt-1">
+                          <button
+                            type="button"
+                            disabled={isLockedPaid}
+                            aria-label={`Remove line item ${index + 1}`}
+                            onClick={() => handleRemoveItem(item.id)}
+                            className="p-2 text-[#94A3B8] dark:text-[#64748B] hover:text-[#DC2626] dark:hover:text-[#F87171] rounded-md transition-colors cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+                          >
+                            <Trash2 className="w-4 h-4" />
+                          </button>
+                        </div>
+                      </div>
                     </div>
-                  </div>
-
-                  <div className="flex justify-end sm:justify-center sm:pt-1">
-                    <button
-                      type="button"
-                      disabled={isLockedPaid}
-                      aria-label={`Remove line item ${index + 1}`}
-                      onClick={() => handleRemoveItem(item.id)}
-                      className="p-2 text-[#94A3B8] dark:text-[#64748B] hover:text-[#DC2626] dark:hover:text-[#F87171] rounded-md transition-colors cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
-                    >
-                      <Trash2 className="w-4 h-4" />
-                    </button>
                   </div>
                 </div>
               ))}
@@ -708,7 +720,7 @@ export function InvoiceEditor({
                 type="button"
                 disabled={draft.items.length >= SCHEMA_LIMITS.maxItems}
                 onClick={handleAddItem}
-                className="mt-3 inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-[#1D4ED8] dark:text-[#93C5FD] hover:bg-[#EFF6FF] dark:hover:bg-[#1D4ED8]/20 rounded-lg transition-colors cursor-pointer disabled:opacity-50"
+                className="mt-3 inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-accent-text hover:bg-accent-soft rounded-lg transition-colors cursor-pointer disabled:opacity-50"
               >
                 <Plus className="w-4 h-4" />
                 <span>Add line item</span>
@@ -914,7 +926,7 @@ export function InvoiceEditor({
               <button
                 type="button"
                 onClick={() => setIsPreviewOpen(true)}
-                className="inline-flex items-center gap-1.5 px-4 py-2 text-sm font-medium text-[#1D4ED8] dark:text-[#93C5FD] bg-[#EFF6FF] dark:bg-[#1D4ED8]/20 rounded-lg hover:bg-[#DBEAFE] dark:hover:bg-[#1D4ED8]/30 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-4 py-2 text-sm font-medium text-accent-text bg-accent-soft rounded-lg hover:bg-accent-soft-hover transition-colors whitespace-nowrap shrink-0 cursor-pointer"
               >
                 <Eye className="w-4 h-4 shrink-0" />
                 <span>Preview Invoice</span>
@@ -945,66 +957,77 @@ export function InvoiceEditor({
           }}
         >
           {/* Modal Toolbar */}
-          <div className="no-print bg-white dark:bg-[#111827] border-b border-[#E2E6EC] dark:border-[#1F2937] px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3 shrink-0">
-            <div className="flex flex-wrap items-center gap-4">
-              <span className="font-display text-sm font-bold text-[#0F172A] dark:text-[#F8FAFC]">
-                Invoice preview
-              </span>
+          <div className="no-print bg-white dark:bg-[#111827] border-b border-[#E2E6EC] dark:border-[#1F2937] px-4 sm:px-6 py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 shrink-0">
+            <div className="flex items-center justify-between gap-3 sm:gap-4">
+              <div className="flex flex-wrap items-center gap-3 sm:gap-4">
+                <span className="font-display text-sm font-bold text-[#0F172A] dark:text-[#F8FAFC] whitespace-nowrap">
+                  Invoice preview
+                </span>
 
-              {/* Paper Size Switch */}
-              <div className="inline-flex items-center p-0.5 bg-[#F1F5F9] dark:bg-[#1E293B] rounded-lg">
-                {(['letter', 'a4'] as const).map((size) => (
-                  <button
-                    key={size}
-                    type="button"
-                    disabled={isLockedPaid}
-                    onClick={() => updateField('paperSize', size)}
-                    className={`px-2.5 py-1 text-xs font-medium rounded-md transition-colors cursor-pointer disabled:cursor-not-allowed ${
-                      draft.paperSize === size
-                        ? 'bg-white dark:bg-[#0F172A] text-[#0F172A] dark:text-[#F8FAFC] shadow-xs'
-                        : 'text-[#64748B] dark:text-[#94A3B8] hover:text-[#0F172A] dark:hover:text-[#F8FAFC]'
-                    }`}
-                  >
-                    {size === 'letter' ? 'Letter' : 'A4'}
-                  </button>
-                ))}
-              </div>
-
-              {/* Accent Color Swatches */}
-              <div
-                role="group"
-                aria-label="Invoice accent color"
-                className="flex items-center gap-1.5"
-              >
-                {ACCENT_KEYS.map((key) => {
-                  const theme = ACCENT_THEMES[key];
-                  const active = draft.accentTheme === key;
-                  return (
+                {/* Paper Size Switch */}
+                <div className="inline-flex items-center p-0.5 bg-[#F1F5F9] dark:bg-[#1E293B] rounded-lg">
+                  {(['letter', 'a4'] as const).map((size) => (
                     <button
-                      key={key}
+                      key={size}
                       type="button"
                       disabled={isLockedPaid}
-                      title={theme.label}
-                      aria-label={theme.label}
-                      aria-pressed={active}
-                      onClick={() => updateField('accentTheme', key)}
-                      className={`w-5 h-5 rounded-full transition-transform cursor-pointer disabled:cursor-not-allowed ${
-                        active
-                          ? 'ring-2 ring-offset-2 ring-[#0F172A] dark:ring-[#F8FAFC] dark:ring-offset-[#111827] scale-105'
-                          : 'hover:scale-110'
+                      onClick={() => updateField('paperSize', size)}
+                      className={`px-2.5 py-1 text-xs font-medium rounded-md transition-colors cursor-pointer disabled:cursor-not-allowed ${
+                        draft.paperSize === size
+                          ? 'bg-white dark:bg-[#0F172A] text-[#0F172A] dark:text-[#F8FAFC] shadow-xs'
+                          : 'text-[#64748B] dark:text-[#94A3B8] hover:text-[#0F172A] dark:hover:text-[#F8FAFC]'
                       }`}
-                      style={{ backgroundColor: theme.hex }}
-                    />
-                  );
-                })}
+                    >
+                      {size === 'letter' ? 'Letter' : 'A4'}
+                    </button>
+                  ))}
+                </div>
+
+                {/* Accent Color Swatches */}
+                <div
+                  role="group"
+                  aria-label="Invoice accent color"
+                  className="flex items-center gap-1.5"
+                >
+                  {ACCENT_KEYS.map((key) => {
+                    const theme = ACCENT_THEMES[key];
+                    const active = draft.accentTheme === key;
+                    return (
+                      <button
+                        key={key}
+                        type="button"
+                        disabled={isLockedPaid}
+                        title={theme.label}
+                        aria-label={theme.label}
+                        aria-pressed={active}
+                        onClick={() => updateField('accentTheme', key)}
+                        className={`w-5 h-5 rounded-full transition-transform cursor-pointer disabled:cursor-not-allowed ${
+                          active
+                            ? 'ring-2 ring-offset-2 ring-[#0F172A] dark:ring-[#F8FAFC] dark:ring-offset-[#111827] scale-105'
+                            : 'hover:scale-110'
+                        }`}
+                        style={{ backgroundColor: theme.hex }}
+                      />
+                    );
+                  })}
+                </div>
               </div>
+
+              <button
+                type="button"
+                onClick={() => setIsPreviewOpen(false)}
+                aria-label="Close preview"
+                className="sm:hidden inline-flex items-center justify-center p-2 text-[#475569] dark:text-[#CBD5E1] hover:text-[#0F172A] dark:hover:text-[#F8FAFC] hover:bg-[#F1F5F9] dark:hover:bg-[#1E293B] rounded-lg transition-colors cursor-pointer shrink-0"
+              >
+                <X className="w-4 h-4" />
+              </button>
             </div>
 
             <div className="flex items-center gap-2">
               <button
                 type="button"
                 onClick={() => window.print()}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-[#334155] dark:text-[#CBD5E1] hover:text-[#0F172A] dark:hover:text-[#F8FAFC] hover:bg-[#F1F5F9] dark:hover:bg-[#1E293B] rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                className="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-3 py-2 sm:py-1.5 text-xs font-medium text-[#334155] dark:text-[#CBD5E1] border border-[#E2E6EC] dark:border-[#334155] sm:border-transparent hover:text-[#0F172A] dark:hover:text-[#F8FAFC] hover:bg-[#F1F5F9] dark:hover:bg-[#1E293B] rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer"
               >
                 <Printer className="w-3.5 h-3.5" />
                 <span>Print</span>
@@ -1013,7 +1036,7 @@ export function InvoiceEditor({
               <button
                 type="button"
                 onClick={onExportPdf}
-                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-medium text-white bg-[#1D4ED8] dark:bg-[#2563EB] hover:bg-[#1E40AF] dark:hover:bg-[#1D4ED8] rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                className="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-3.5 py-2 sm:py-1.5 text-xs font-medium text-accent-fg bg-accent hover:bg-accent-hover rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer"
               >
                 <Download className="w-3.5 h-3.5" />
                 <span>Export PDF</span>
@@ -1023,7 +1046,7 @@ export function InvoiceEditor({
                 type="button"
                 onClick={() => setIsPreviewOpen(false)}
                 aria-label="Close preview"
-                className="inline-flex items-center justify-center p-2 text-[#475569] dark:text-[#CBD5E1] hover:text-[#0F172A] dark:hover:text-[#F8FAFC] hover:bg-[#F1F5F9] dark:hover:bg-[#1E293B] rounded-lg transition-colors cursor-pointer"
+                className="hidden sm:inline-flex items-center justify-center p-2 text-[#475569] dark:text-[#CBD5E1] hover:text-[#0F172A] dark:hover:text-[#F8FAFC] hover:bg-[#F1F5F9] dark:hover:bg-[#1E293B] rounded-lg transition-colors cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -1032,7 +1055,7 @@ export function InvoiceEditor({
 
           {/* Scrollable Preview Sheet Area */}
           <div
-            className="flex-1 overflow-y-auto bg-[#ECEFF3] dark:bg-[#0B1120] p-4 sm:p-8 lg:p-10 print:p-0 print:bg-white print:overflow-visible"
+            className="flex-1 overflow-y-auto bg-desk p-4 sm:p-8 lg:p-10 print:p-0 print:bg-white print:overflow-visible"
             onClick={(e) => {
               if (e.target === e.currentTarget) setIsPreviewOpen(false);
             }}

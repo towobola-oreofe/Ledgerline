@@ -70,23 +70,23 @@ export function ClientsView({
     return (
       <div className="max-w-2xl mx-auto px-4 sm:px-6 py-20">
         <div className="bg-white dark:bg-[#111827] border border-[#E2E6EC] dark:border-[#1F2937] rounded-xl p-10 text-center">
-          <div className="mx-auto w-11 h-11 rounded-lg bg-[#EFF6FF] dark:bg-[#1D4ED8]/20 text-[#1D4ED8] dark:text-[#93C5FD] flex items-center justify-center">
+          <div className="mx-auto w-11 h-11 rounded-lg bg-accent-soft text-accent-text flex items-center justify-center">
             <Users className="w-5 h-5" />
           </div>
           <h1 className="mt-5 font-display text-2xl font-bold text-[#0F172A] dark:text-[#F8FAFC]">
             Save recurring client details
           </h1>
           <p className="mt-2.5 text-sm text-[#475569] dark:text-[#CBD5E1] leading-relaxed max-w-md mx-auto">
-            Sign in with Google to maintain a private client directory and auto-fill
+            Sign up to maintain a private client directory and auto-fill
             billing details in one click whenever you draft a new invoice.
           </p>
           <button
             type="button"
             onClick={onSignIn}
-            className="mt-7 inline-flex items-center gap-2 px-5 py-2.5 text-sm font-medium text-white bg-[#1D4ED8] dark:bg-[#2563EB] rounded-lg hover:bg-[#1E40AF] dark:hover:bg-[#1D4ED8] transition-colors cursor-pointer"
+            className="mt-7 inline-flex items-center gap-2 px-5 py-2.5 text-sm font-medium text-accent-fg bg-accent rounded-lg hover:bg-accent-hover transition-colors cursor-pointer"
           >
             <LogIn className="w-4 h-4" />
-            <span>Sign in with Google</span>
+            <span>Sign up</span>
           </button>
         </div>
       </div>
@@ -315,7 +315,7 @@ export function ClientsView({
                           <button
                             type="button"
                             onClick={() => onInvoiceClient(client)}
-                            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-[#1D4ED8] dark:text-[#93C5FD] hover:bg-[#EFF6FF] dark:hover:bg-[#1D4ED8]/20 rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-accent-text hover:bg-accent-soft rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer"
                           >
                             <FilePlus2 className="w-3.5 h-3.5" />
                             <span>Invoice</span>

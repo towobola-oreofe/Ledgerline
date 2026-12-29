@@ -5,7 +5,7 @@ export type PaperSize = 'letter' | 'a4';
 export type AccentTheme = 'ink' | 'cobalt' | 'forest' | 'slate';
 export type DiscountType = 'percent' | 'fixed';
 
-export type AppView = 'editor' | 'invoices' | 'clients' | 'profile';
+export type AppView = 'editor' | 'invoices' | 'clients' | 'profile' | 'signup';
 
 export const CURRENCIES: { code: CurrencyCode; label: string; symbol: string }[] = [
   { code: 'USD', label: 'USD — US Dollar', symbol: '$' },

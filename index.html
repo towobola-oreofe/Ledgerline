@@ -23,11 +23,18 @@
           if (stored === 'dark' || (!stored && prefersDark)) {
             document.documentElement.classList.add('dark');
           }
+          var palette = localStorage.getItem('ledgerline-palette');
+          var allowed = ['cobalt', 'teal', 'indigo', 'mulberry', 'graphite'];
+          if (palette && allowed.indexOf(palette) !== -1) {
+            document.documentElement.setAttribute('data-palette', palette);
+          } else {
+            document.documentElement.setAttribute('data-palette', 'cobalt');
+          }
         } catch (e) {}
       })();
     </script>
   </head>
-  <body class="bg-[#F6F7F9] dark:bg-[#0B1120] text-[#0F172A] dark:text-[#F1F5F9] antialiased selection:bg-[#1D4ED8]/15 dark:selection:bg-[#3B82F6]/30 selection:text-[#0F172A] dark:selection:text-[#F8FAFC]">
+  <body class="bg-canvas text-[#0F172A] dark:text-[#F1F5F9] antialiased">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

@@ -151,24 +151,24 @@ export function InvoiceTracker({
     return (
       <div className="max-w-2xl mx-auto px-4 sm:px-6 py-20">
         <div className="bg-white dark:bg-[#111827] border border-[#E2E6EC] dark:border-[#1F2937] rounded-xl p-10 text-center">
-          <div className="mx-auto w-11 h-11 rounded-lg bg-[#EFF6FF] dark:bg-[#1D4ED8]/20 text-[#1D4ED8] dark:text-[#93C5FD] flex items-center justify-center">
+          <div className="mx-auto w-11 h-11 rounded-lg bg-accent-soft text-accent-text flex items-center justify-center">
             <FileText className="w-5 h-5" />
           </div>
           <h1 className="mt-5 font-display text-2xl font-bold text-[#0F172A] dark:text-[#F8FAFC]">
             Track invoices across sessions
           </h1>
           <p className="mt-2.5 text-sm text-[#475569] dark:text-[#CBD5E1] leading-relaxed max-w-md mx-auto">
-            Sign in with Google to save your invoices, track Draft, Sent, and Paid
+            Sign up to save your invoices, track Draft, Sent, and Paid
             statuses, send due-date reminders, and return to your history anytime.
           </p>
           <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
             <button
               type="button"
               onClick={onSignIn}
-              className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-medium text-white bg-[#1D4ED8] dark:bg-[#2563EB] rounded-lg hover:bg-[#1E40AF] dark:hover:bg-[#1D4ED8] transition-colors cursor-pointer"
+              className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-medium text-accent-fg bg-accent rounded-lg hover:bg-accent-hover transition-colors cursor-pointer"
             >
               <LogIn className="w-4 h-4" />
-              <span>Sign in with Google</span>
+              <span>Sign up</span>
             </button>
             <button
               type="button"
@@ -207,10 +207,10 @@ export function InvoiceTracker({
       </div>
 
       {/* KPI Strip — hairline divided, single surface */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 bg-white dark:bg-[#111827] border-x border-b border-[#E2E6EC] dark:border-[#1F2937] divide-y lg:divide-y-0 lg:divide-x divide-[#E2E6EC] dark:divide-[#1F2937]">
-        <div className="p-5 sm:p-6">
+      <div className="grid grid-cols-2 lg:grid-cols-4 bg-white dark:bg-[#111827] border-x border-b border-[#E2E6EC] dark:border-[#1F2937]">
+        <div className="p-4 sm:p-6 border-b border-r lg:border-b-0 border-[#E2E6EC] dark:border-[#1F2937]">
           <p className="text-xs font-medium text-[#64748B] dark:text-[#94A3B8]">Total billed</p>
-          <p className="mt-2 font-mono text-2xl font-semibold text-[#0F172A] dark:text-[#F8FAFC] tabular-nums truncate">
+          <p className="mt-1.5 sm:mt-2 font-mono text-lg sm:text-2xl font-semibold text-[#0F172A] dark:text-[#F8FAFC] tabular-nums truncate">
             {formatCurrency(kpis.total.total, kpis.total.currency)}
           </p>
           <p className="mt-1 text-xs text-[#64748B] dark:text-[#94A3B8]">
@@ -219,9 +219,9 @@ export function InvoiceTracker({
           </p>
         </div>
 
-        <div className="p-5 sm:p-6">
+        <div className="p-4 sm:p-6 border-b lg:border-b-0 lg:border-r border-[#E2E6EC] dark:border-[#1F2937]">
           <p className="text-xs font-medium text-[#15803D] dark:text-[#4ADE80]">Paid</p>
-          <p className="mt-2 font-mono text-2xl font-semibold text-[#0F172A] dark:text-[#F8FAFC] tabular-nums truncate">
+          <p className="mt-1.5 sm:mt-2 font-mono text-lg sm:text-2xl font-semibold text-[#0F172A] dark:text-[#F8FAFC] tabular-nums truncate">
             {formatCurrency(kpis.paid.total, kpis.paid.currency)}
           </p>
           <p className="mt-1 text-xs text-[#64748B] dark:text-[#94A3B8]">
@@ -230,9 +230,9 @@ export function InvoiceTracker({
           </p>
         </div>
 
-        <div className="p-5 sm:p-6">
+        <div className="p-4 sm:p-6 border-r border-[#E2E6EC] dark:border-[#1F2937]">
           <p className="text-xs font-medium text-[#B45309] dark:text-[#FBBF24]">Awaiting payment</p>
-          <p className="mt-2 font-mono text-2xl font-semibold text-[#0F172A] dark:text-[#F8FAFC] tabular-nums truncate">
+          <p className="mt-1.5 sm:mt-2 font-mono text-lg sm:text-2xl font-semibold text-[#0F172A] dark:text-[#F8FAFC] tabular-nums truncate">
             {formatCurrency(kpis.sent.total, kpis.sent.currency)}
           </p>
           <p className="mt-1 text-xs text-[#64748B] dark:text-[#94A3B8]">
@@ -243,9 +243,9 @@ export function InvoiceTracker({
           </p>
         </div>
 
-        <div className="p-5 sm:p-6">
+        <div className="p-4 sm:p-6">
           <p className="text-xs font-medium text-[#475569] dark:text-[#CBD5E1]">Drafts</p>
-          <p className="mt-2 font-mono text-2xl font-semibold text-[#0F172A] dark:text-[#F8FAFC] tabular-nums truncate">
+          <p className="mt-1.5 sm:mt-2 font-mono text-lg sm:text-2xl font-semibold text-[#0F172A] dark:text-[#F8FAFC] tabular-nums truncate">
             {formatCurrency(kpis.draft.total, kpis.draft.currency)}
           </p>
           <p className="mt-1 text-xs text-[#64748B] dark:text-[#94A3B8]">
@@ -298,7 +298,7 @@ export function InvoiceTracker({
             <button
               type="button"
               onClick={() => setReminderInvoice(urgentReminderCandidate)}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-[#1D4ED8] dark:text-[#93C5FD] bg-[#EFF6FF] dark:bg-[#1D4ED8]/20 hover:bg-[#DBEAFE] dark:hover:bg-[#1D4ED8]/30 rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-accent-text bg-accent-soft hover:bg-accent-soft-hover rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
               <Mail className="w-3.5 h-3.5" />
               <span>Remind {urgentReminderCandidate.invoiceNumber}</span>
@@ -403,7 +403,7 @@ export function InvoiceTracker({
             <button
               type="button"
               onClick={onCreateNew}
-              className="mt-6 inline-flex items-center gap-1.5 px-4 py-2 text-sm font-medium text-white bg-[#1D4ED8] dark:bg-[#2563EB] rounded-lg hover:bg-[#1E40AF] dark:hover:bg-[#1D4ED8] transition-colors cursor-pointer"
+              className="mt-6 inline-flex items-center gap-1.5 px-4 py-2 text-sm font-medium text-accent-fg bg-accent rounded-lg hover:bg-accent-hover transition-colors cursor-pointer"
             >
               <Plus className="w-4 h-4" />
               <span>Create First Invoice</span>
@@ -423,14 +423,162 @@ export function InvoiceTracker({
                 setFilter('all');
                 setSearch('');
               }}
-              className="mt-4 px-3.5 py-1.5 text-xs font-medium text-[#1D4ED8] dark:text-[#93C5FD] hover:bg-[#EFF6FF] dark:hover:bg-[#1D4ED8]/20 rounded-lg transition-colors cursor-pointer"
+              className="mt-4 px-3.5 py-1.5 text-xs font-medium text-accent-text hover:bg-accent-soft rounded-lg transition-colors cursor-pointer"
             >
               Clear filters
             </button>
           </div>
         ) : (
-          <div className="overflow-x-auto">
-            <table className="w-full border-collapse text-left min-w-[820px]">
+          <>
+            {/* Mobile Stacked Invoice List */}
+            <ul className="md:hidden divide-y divide-[#EBEEF2] dark:divide-[#1F2937]">
+              {filtered.map((inv) => {
+                const due = getDueState(inv.dueDate, inv.status);
+                const dueTextClass =
+                  due.state === 'overdue'
+                    ? 'text-[#DC2626] dark:text-[#F87171] font-medium'
+                    : due.state === 'due-today' || due.state === 'due-soon'
+                      ? 'text-[#B45309] dark:text-[#FBBF24] font-medium'
+                      : 'text-[#64748B] dark:text-[#94A3B8]';
+                const statusTextClass =
+                  inv.status === 'paid'
+                    ? 'text-[#15803D] dark:text-[#4ADE80]'
+                    : inv.status === 'sent'
+                      ? 'text-[#B45309] dark:text-[#FBBF24]'
+                      : 'text-[#475569] dark:text-[#CBD5E1]';
+                const confirming = confirmDeleteId === inv.id;
+
+                return (
+                  <li key={inv.id} className="p-4 space-y-2.5">
+                    <div className="flex items-start justify-between gap-3">
+                      <div className="min-w-0">
+                        <button
+                          type="button"
+                          onClick={() => onEditInvoice(inv)}
+                          className="font-mono text-sm font-semibold text-[#0F172A] dark:text-[#F8FAFC] hover:text-accent-text hover:underline cursor-pointer"
+                        >
+                          {inv.invoiceNumber}
+                        </button>
+                        <p className="mt-0.5 text-sm font-medium text-[#0F172A] dark:text-[#F8FAFC] truncate">
+                          {inv.clientName || 'Untitled client'}
+                          {inv.clientCompany ? (
+                            <span className="text-xs font-normal text-[#64748B] dark:text-[#94A3B8]">
+                              {' '}· {inv.clientCompany}
+                            </span>
+                          ) : null}
+                        </p>
+                      </div>
+                      <span className="font-mono text-sm font-semibold text-[#0F172A] dark:text-[#F8FAFC] tabular-nums shrink-0">
+                        {formatCurrency(inv.total, inv.currency)}
+                      </span>
+                    </div>
+
+                    <div className="flex items-center justify-between gap-2 text-xs tabular-nums">
+                      <span className={dueTextClass}>
+                        Due {formatReadableDate(inv.dueDate)}
+                        {(due.state === 'overdue' ||
+                          due.state === 'due-today' ||
+                          due.state === 'due-soon') && (
+                          <span className="ml-1">· {due.label}</span>
+                        )}
+                      </span>
+
+                      <select
+                        aria-label={`Status for invoice ${inv.invoiceNumber}`}
+                        value={inv.status}
+                        onChange={(e) =>
+                          onChangeStatus(inv, e.target.value as InvoiceStatus)
+                        }
+                        className={`bg-transparent text-xs font-semibold py-0.5 pr-1 rounded cursor-pointer ${statusTextClass}`}
+                      >
+                        <option value="draft" className="bg-white dark:bg-[#111827] text-[#475569] dark:text-[#CBD5E1]">
+                          Draft
+                        </option>
+                        <option value="sent" className="bg-white dark:bg-[#111827] text-[#B45309] dark:text-[#FBBF24]">
+                          Sent
+                        </option>
+                        <option value="paid" className="bg-white dark:bg-[#111827] text-[#15803D] dark:text-[#4ADE80]">
+                          Paid
+                        </option>
+                      </select>
+                    </div>
+
+                    <div className="flex items-center justify-end gap-1 pt-1">
+                      {confirming ? (
+                        <div className="inline-flex items-center gap-2">
+                          <button
+                            type="button"
+                            onClick={() => {
+                              onDeleteInvoice(inv);
+                              setConfirmDeleteId(null);
+                            }}
+                            className="px-2.5 py-1.5 text-xs font-medium text-white bg-[#DC2626] rounded hover:bg-[#B91C1C] cursor-pointer"
+                          >
+                            Delete
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => setConfirmDeleteId(null)}
+                            className="px-2.5 py-1.5 text-xs font-medium text-[#475569] dark:text-[#CBD5E1] cursor-pointer"
+                          >
+                            Cancel
+                          </button>
+                        </div>
+                      ) : (
+                        <>
+                          {inv.status === 'sent' && (
+                            <button
+                              type="button"
+                              aria-label={`Send reminder for ${inv.invoiceNumber}`}
+                              onClick={() => setReminderInvoice(inv)}
+                              className="p-2 text-[#B45309] dark:text-[#FBBF24] hover:bg-[#FEF3C7]/60 dark:hover:bg-[#78350F]/30 rounded-md cursor-pointer"
+                            >
+                              <Mail className="w-4 h-4" />
+                            </button>
+                          )}
+                          <button
+                            type="button"
+                            aria-label={`Edit invoice ${inv.invoiceNumber}`}
+                            onClick={() => onEditInvoice(inv)}
+                            className="p-2 text-[#64748B] dark:text-[#94A3B8] hover:text-[#0F172A] dark:hover:text-[#F8FAFC] hover:bg-[#ECEFF3] dark:hover:bg-[#1E293B] rounded-md cursor-pointer"
+                          >
+                            <Pencil className="w-4 h-4" />
+                          </button>
+                          <button
+                            type="button"
+                            aria-label={`Duplicate invoice ${inv.invoiceNumber}`}
+                            onClick={() => onDuplicateInvoice(inv)}
+                            className="p-2 text-[#64748B] dark:text-[#94A3B8] hover:text-[#0F172A] dark:hover:text-[#F8FAFC] hover:bg-[#ECEFF3] dark:hover:bg-[#1E293B] rounded-md cursor-pointer"
+                          >
+                            <Copy className="w-4 h-4" />
+                          </button>
+                          <button
+                            type="button"
+                            aria-label={`Download PDF for ${inv.invoiceNumber}`}
+                            onClick={() => onDownloadPdf(inv)}
+                            className="p-2 text-[#64748B] dark:text-[#94A3B8] hover:text-accent-text hover:bg-accent-soft rounded-md cursor-pointer"
+                          >
+                            <Download className="w-4 h-4" />
+                          </button>
+                          <button
+                            type="button"
+                            aria-label={`Delete invoice ${inv.invoiceNumber}`}
+                            onClick={() => setConfirmDeleteId(inv.id)}
+                            className="p-2 text-[#64748B] dark:text-[#94A3B8] hover:text-[#DC2626] dark:hover:text-[#F87171] hover:bg-[#FEF2F2] dark:hover:bg-[#7F1D1D]/25 rounded-md cursor-pointer"
+                          >
+                            <Trash2 className="w-4 h-4" />
+                          </button>
+                        </>
+                      )}
+                    </div>
+                  </li>
+                );
+              })}
+            </ul>
+
+            {/* Desktop Data Table */}
+            <div className="hidden md:block overflow-x-auto">
+              <table className="w-full border-collapse text-left min-w-[820px]">
               <thead>
                 <tr className="bg-[#F6F7F9] dark:bg-[#0F172A] border-b border-[#E2E6EC] dark:border-[#1F2937] text-xs font-medium text-[#64748B] dark:text-[#94A3B8]">
                   <th className="py-3 pl-5 pr-3">Invoice #</th>
@@ -468,7 +616,7 @@ export function InvoiceTracker({
                         <button
                           type="button"
                           onClick={() => onEditInvoice(inv)}
-                          className="hover:text-[#1D4ED8] dark:hover:text-[#93C5FD] hover:underline cursor-pointer"
+                          className="hover:text-accent-text hover:underline cursor-pointer"
                         >
                           {inv.invoiceNumber}
                         </button>
@@ -582,7 +730,7 @@ export function InvoiceTracker({
                               title="Download PDF"
                               aria-label={`Download PDF for ${inv.invoiceNumber}`}
                               onClick={() => onDownloadPdf(inv)}
-                              className="p-2 text-[#64748B] dark:text-[#94A3B8] hover:text-[#1D4ED8] dark:hover:text-[#93C5FD] hover:bg-[#EFF6FF] dark:hover:bg-[#1D4ED8]/20 rounded-md transition-colors cursor-pointer"
+                              className="p-2 text-[#64748B] dark:text-[#94A3B8] hover:text-accent-text hover:bg-accent-soft rounded-md transition-colors cursor-pointer"
                             >
                               <Download className="w-3.5 h-3.5" />
                             </button>
@@ -604,6 +752,7 @@ export function InvoiceTracker({
               </tbody>
             </table>
           </div>
+          </>
         )}
       </div>
 

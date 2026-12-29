@@ -208,7 +208,7 @@ export function ProfileView({
 
               <div className="min-w-0">
                 <p className="text-xs font-medium text-[#64748B] dark:text-[#94A3B8]">
-                  Signed in with Google
+                  Signed in
                 </p>
                 <p className="mt-0.5 font-display text-base font-semibold text-[#0F172A] dark:text-[#F8FAFC] truncate">
                   {userDisplayName || userEmail}
@@ -251,16 +251,16 @@ export function ProfileView({
                 Sync your invoices and defaults
               </p>
               <p className="mt-0.5 text-xs text-[#64748B] dark:text-[#94A3B8]">
-                Sign in with Google to save your business profile, clients, and invoice history.
+                Sign up to save your business profile, clients, and invoice history.
               </p>
             </div>
             <button
               type="button"
               onClick={onSignIn}
-              className="inline-flex items-center justify-center gap-1.5 px-4 py-2 text-xs font-medium text-white bg-[#1D4ED8] dark:bg-[#2563EB] rounded-lg hover:bg-[#1E40AF] dark:hover:bg-[#1D4ED8] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              className="inline-flex items-center justify-center gap-1.5 px-4 py-2 text-xs font-medium text-accent-fg bg-accent rounded-lg hover:bg-accent-hover transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
               <LogIn className="w-3.5 h-3.5" />
-              <span>Sign in with Google</span>
+              <span>Sign up</span>
             </button>
           </>
         )}

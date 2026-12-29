@@ -48,7 +48,7 @@ export function InvoicePreview({ invoice, logoDataUrl = '' }: InvoicePreviewProp
         {/* Thin editorial top rule */}
         <div className="h-[5px] w-full" style={{ backgroundColor: accent.hex }} />
 
-        <div className="px-8 sm:px-12 pt-10 pb-8">
+        <div className="px-5 sm:px-12 pt-7 sm:pt-10 pb-6 sm:pb-8">
           {/* Header Row */}
           <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-6 pb-8 border-b border-[#E2E6EC]">
             <div>
